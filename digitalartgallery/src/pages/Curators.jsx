@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Box, Typography, Card, CardContent, Grid, Button, Divider } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
 const Curators = () => {
+  const navigate = useNavigate();
   const [curators, setCurators] = useState([]);
 
   // Load curators from DataContent / localStorage
@@ -18,6 +20,11 @@ const Curators = () => {
     storedData.Curator = updatedCurators;
     localStorage.setItem("users", JSON.stringify(storedData));
     setCurators(updatedCurators);
+  };
+
+  const handleViewUser = (user) => {
+    // Navigate to user details page with user data
+    navigate(`/admin/curator/${user.username}`, { state: { user } });
   };
 
   return (
@@ -53,13 +60,23 @@ const Curators = () => {
                   <Typography color="text.secondary">Role: Curator</Typography>
                 </Grid>
                 <Grid item>
-                  <Button
-                    variant="outlined"
-                    color="error"
-                    onClick={() => handleDeleteUser(user.username)}
-                  >
-                    Delete
-                  </Button>
+                  <Box sx={{ display: 'flex', gap: 1 }}>
+                    <Button
+                      variant="outlined"
+                      color="primary"
+                      onClick={() => handleViewUser(user)}
+                      sx={{ mr: 1 }}
+                    >
+                      View
+                    </Button>
+                    <Button
+                      variant="outlined"
+                      color="error"
+                      onClick={() => handleDeleteUser(user.username)}
+                    >
+                      Delete
+                    </Button>
+                  </Box>
                 </Grid>
               </Grid>
             </CardContent>

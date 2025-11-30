@@ -26,6 +26,8 @@ import Analysis from "../pages/Analysis";
 import CreateExhibition from "../pages/CreateExhibition";
 import ManageExhibitions from "../pages/ManageExhibitions";
 import ExhibitionAnalysis from "../pages/ExhibitionAnalysis";
+import ArtistDetails from "../pages/ArtistDetails";
+import CuratorDetails from "../pages/CuratorDetails";
 
 const Routes1 = () => {
   const [cart, setCart] = useState([]);
